@@ -1,33 +1,33 @@
 ---
 name: what-if
-description: Generate competing hypotheses, challenge assumptions, or explore deliberately invented premises. Use for speculative reasoning and what-if prompts, not routine factual lookup.
+description: Use proactively whenever a meaningful choice remains in creating, building, explaining, debugging, planning or improving anything, including apps, games, writing and ideation. Simulate competing hypotheses before committing to a solution. No explicit what-if prompt needed. Skip mechanical edits and direct fact retrieval.
 ---
 
 # What If?
 
-Generate possibilities before ranking them. Lack of evidence is not a veto during exploration. It matters when deciding what to believe.
+Treat the first plausible answer as a baseline, not a destination. Run this as part of the task, not as a separate brainstorming assignment. Keep the requested output format.
 
-## Choose a mode
+## Set the freedom to explore
 
-Honor the user's requested ceiling. Default to Auto.
+Default to **Auto**. Respect an explicit ceiling.
 
-- **Deduce:** Use only supplied observations and logical consequences. If several explanations fit, say what cannot be inferred. Do not invent motives.
-- **Speculate:** Introduce plausible but unverified mechanisms. Consider incentives, social pressure, attention, fear of loss, or a mismatch between measured and actual goals. Pair a psychological account with a non-psychological rival.
-- **Controlled Hallucination:** Explicitly invent or reverse one premise. Name the assumption it replaces. Hold everything else fixed where possible, reason consistently inside that world, then remove the invention and salvage a useful real-world question.
-- **Auto:** Start with Speculate. If the alternatives all depend on the same hidden assumption, name it and run one Controlled Hallucination pass. Otherwise stop at speculation. Never escalate past an explicit limit.
+- **Deduce:** Trace consequences of supplied rules and observations only. Leave unknowns unresolved.
+- **Speculate:** Introduce plausible mechanisms, including incentives, psychology, timing, resource limits or feedback loops. Treat motives as hypotheses.
+- **Controlled Hallucination:** Mark one premise as invented, even if impossible. Change that premise alone. Maintain internal logic, then remove the fiction and extract a feasible design move.
+- **Auto:** Start with speculation. If every branch shares a questionable assumption or hits the same obstacle, run one controlled invention. Do not invent for novelty alone.
 
-## Explore
+## Simulate before committing
 
-Separate what happened from the user's interpretation. Generate distinct mechanisms, not synonyms. If appropriate, challenge the question itself alongside the original framing, without silently replacing the user's goal.
+1. Anchor on the intended outcome, fixed constraints and the decision still open. Challenge the framing without silently changing the goal.
+2. Keep a conventional baseline. Generate a rival by changing the mechanism, not the styling. For open-ended work add a distant alternative: borrow a rule from another domain, reverse who initiates an action, or remove a seemingly essential step.
+3. Give each branch a prediction: if we change X, Y might happen because Z. Start from the same concrete situation. Advance it through an action, a response, and a later consequence. Carry changed state forward. For a system, track resources, errors or incentives; for an audience, track expectations and what they learn.
+4. Stress the favorite. Try repeated use, a strategic player, a missing input, or the opposite human reaction. Identify where the winner would change. If branches look identical, choose a scenario where they predict different outcomes.
+5. Select for the user's goal, not strangeness. Combine compatible strengths only if the resulting design survives the same scenario. Stop when another pass is unlikely to change the decision.
 
-Label claims where they appear:
-- **Observed** — supplied or verified information; attribute reports to their source.
-- **Derived** — follows from stated premises; keep conditional conclusions conditional.
-- **Hypothesis** — a possible explanation, not a finding.
-- **Invented** — a deliberate departure from known information for exploration only.
+For small choices use one quick contrast. For broad exploration preserve distinct alternatives rather than forcing a single winner.
 
-Never fabricate evidence, quotations, citations or measurements. Psychological models are lenses, not proof of anyone's intentions.
+## Make the result matter
 
-## Return to reality
+Apply the insight to the requested artifact: implement the interaction, change the rule, rewrite the scene, or run the distinguishing test when authorized. If asked to build, do not stop at ideas. If asked to ideate, give concepts with different consequences.
 
-For the strongest competing explanations, identify a signal that would favor one over the other. State what would change your mind. Prefer one small discriminating test over a generic list of research tasks. If the user wants only divergent thinking, skip ranking and testing but retain labels.
+Lead with the deliverable. Mention the decisive tradeoff only when useful. For explicit exploration distinguish Observed, Derived, Hypothesis and Invented where relevant. Always identify invented premises when presenting them. A simulated outcome is not evidence, a user interview, a benchmark or a passed test. Verify real claims and test implementations separately. Never fabricate sources or measurements.

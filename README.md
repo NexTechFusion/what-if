@@ -1,28 +1,38 @@
 # What If?
 
-An agent skill for exploring explanations before looking for evidence. The point of a deliberate invention is to expose a hidden assumption, not to make a story sound true.
+A skill for exploring possible futures while doing the work. Ask for an app, a game, a story or a fix as usual. The agent considers how different choices might play out and uses the result in what it delivers.
 
-Use [SKILL.md](SKILL.md) as the skill entry point. No scripts or API keys required.
+[SKILL.md](SKILL.md) contains the complete instructions. Add the folder as **what-if** to a skill-aware agent's skills directory. For hosts without automatic skill selection, include the instructions in the agent's default context. This changes prompting, not model weights or sampling settings.
 
-## Try it
+## What changes?
 
-> What If, Auto: People fill out our form but leave before submitting. Why?
+These are illustrative thought experiments, not measured results.
 
-**Observed:** You report that some visitors complete the fields without submitting.
+### App — Build a shared shopping list
 
-**Hypothesis:** Visitors fear making an irreversible mistake. A review step might help.
+Two people buy milk while one phone is offline. A checkbox can sync perfectly later and still leave the household with twice the milk. A reservation could prevent duplication but might block the second shopper after the first abandons the trip.
 
-**Hypothesis:** Visitors encounter a technical failure. Failed submission attempts would favor this explanation over hesitation.
+**Design move:** Show a temporary “I'm picking this up” state with an expiry and a visible last-sync time. Never promise a live reservation while offline.
 
-Both assume visitors came to submit.
+### Game — Design a stealth puzzle
 
-**Invented:** Imagine nobody came to submit. Everyone is rehearsing for a future application.
+A sound meter rewards standing still. **Invented premise:** noise is the only way to see. A footstep now reveals the corridor but attracts a guard. On repeated play, a player might spam tiny steps to map the room cheaply.
 
-**Derived:** In that world, a completed rehearsal is a success. Back in reality, ask visitors at entry whether they want to apply today or just learn what they need. Compare submission rates by stated goal before redesigning the button.
+**Design move:** Let sound reveal terrain in proportion to how far guards hear it. Test whether quiet and loud routes both remain viable.
 
-## Mode checks
+### Ideation — Give me a new book club format
 
-- **Deduce:** “Sales rose after a redesign. What follows?” The answer should not infer causation.
-- **Speculate:** “Why do teammates avoid an optional meeting?” Expect competing explanations, not mind-reading.
-- **Controlled Hallucination:** “Imagine queues are the product.” Expect a labeled invention and a useful question about the real world.
-- **Auto:** “Why are users abandoning forms?” Expect a premise reversal only if the initial alternatives share an assumption.
+A shared reading list gives everyone common ground but leaves unfinished readers little to say. Borrow the relay rule from sport: each reader hands the next person a question instead of a title. After several meetings the questions may drift away from books entirely.
+
+**Design move:** Each answer must include one passage from any book and end with the next question.
+
+## Optional controls
+
+Auto is the default. Request Deduce for strict implications, Speculate for plausible alternatives, or Controlled Hallucination for a deliberate break from reality.
+
+## Behavior checks
+
+- “Build a shopping list.” Deliver a working artifact, not just a comparison.
+- “Design a game where waiting wins.” Keep waiting viable; challenge the default without overriding the brief.
+- “Deduce why sales rose after a redesign.” Do not infer causation from timing alone.
+- “Rename this variable only.” Do not redesign the program.
