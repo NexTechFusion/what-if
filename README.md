@@ -28,7 +28,7 @@ A shared reading list gives everyone common ground but leaves unfinished readers
 
 ## Optional controls
 
-Auto is the default. Request Deduce for strict implications, Speculate for plausible alternatives, or Controlled Hallucination for a deliberate break from reality.
+Auto is the default. Request Deduce for strict implications, Speculate for plausible alternatives, or Invented Premise for a deliberate break from reality. Controlled Hallucination remains an alias.
 
 ## Behavior checks
 
@@ -36,3 +36,11 @@ Auto is the default. Request Deduce for strict implications, Speculate for plaus
 - “Design a game where waiting wins.” Keep waiting viable; challenge the default without overriding the brief.
 - “Deduce why sales rose after a redesign.” Do not infer causation from timing alone.
 - “Rename this variable only.” Do not redesign the program.
+
+## V2 — the removal test
+
+Before simulating, ask what would change the decision. Explore distinct mechanisms and stress the favorite. Remove the premise, replay the same situation, then test one repair. These are instructions for an agent, not an external simulator or a trained world model.
+
+**Worked example.** Suppose a game normally reveals only what a flashlight illuminates. **Invented premise:** impacts also reveal nearby geometry, even around a corner. A player can throw a stone to scout. With unlimited throws, staying put and throwing repeatedly may dominate exploration. Remove impact vision: the same throw no longer reveals the room. One repair is to let enemies investigate audible impacts. Test it: the player might now lure every enemy away. Do not claim the problem is solved or give enemies knowledge of the thrower's position without a perceptible cue.
+
+[Behavioral evaluation prompts and scoring](EVAL.md) · No measured improvement claimed.

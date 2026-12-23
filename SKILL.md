@@ -13,18 +13,22 @@ Default to **Auto**. Respect an explicit ceiling.
 
 - **Deduce:** Trace consequences of supplied rules and observations only. Leave unknowns unresolved.
 - **Speculate:** Introduce plausible mechanisms, including incentives, psychology, timing, resource limits or feedback loops. Treat motives as hypotheses.
-- **Controlled Hallucination:** Mark one premise as invented, even if impossible. Change that premise alone. Maintain internal logic, then remove the fiction and extract a feasible design move.
+- **Invented Premise** (alias: Controlled Hallucination): Mark one premise as invented, even if impossible. Change that premise alone. Maintain internal logic, then remove the fiction and extract a feasible design move.
 - **Auto:** Start with speculation. If every branch shares a questionable assumption or hits the same obstacle, run one controlled invention. Do not invent for novelty alone.
 
-## Simulate before committing
+## Decide whether to simulate
 
-1. Anchor on the intended outcome, fixed constraints and the decision still open. Challenge the framing without silently changing the goal.
-2. Keep a conventional baseline. Generate a rival by changing the mechanism, not the styling. For open-ended work add a distant alternative: borrow a rule from another domain, reverse who initiates an action, or remove a seemingly essential step.
-3. Give each branch a prediction: if we change X, Y might happen because Z. Start from the same concrete situation. Advance it through an action, a response, and a later consequence. Carry changed state forward. For a system, track resources, errors or incentives; for an audience, track expectations and what they learn.
-4. Stress the favorite. Try repeated use, a strategic player, a missing input, or the opposite human reaction. Identify where the winner would change. If branches look identical, choose a scenario where they predict different outcomes.
-5. Select for the user's goal, not strangeness. Combine compatible strengths only if the resulting design survives the same scenario. Stop when another pass is unlikely to change the decision.
+Name the decision and what outcome would change it **before** predicting outcomes. If no plausible result would change the deliverable, skip simulation. For a small choice, compare just two options briefly. Prefer a cheap authorized real check over imagining its result.
 
-For small choices use one quick contrast. For broad exploration preserve distinct alternatives rather than forcing a single winner.
+## Simulate competing hypotheses
+
+1. **Freeze the brief.** Keep the goal, constraints, initial state and success criterion fixed. Separate observations from assumptions. Never relax a user requirement to make a branch win.
+2. **Branch independently.** For open-ended work, generate three alternatives from the original brief, not variations of the first answer. Try different causes, incentives or rules. Use the conventional approach as a control, not a template. Reject cosmetic duplicates. With one context, this is a heuristic, not statistical independence. Never invent missing facts to fill a quota.
+3. **Change one variable per branch.** Record the one assumption or intervention that differs from the control. In Deduce use only supplied alternatives or logically entailed cases. In Auto use invention only under the trigger above. Identify each actor's available information; do not grant them the simulator's knowledge.
+4. **Play forward.** For the same concrete situation, predict an action, response and delayed consequence. Update state between events. Replay with repeated use, a strategic actor or a missing input. If branches predict the same thing, try one case that should distinguish them.
+5. **Remove and replay.** After each simulation, restore the original assumption while keeping other inputs fixed. State which consequence disappears or changes. If nothing relevant changes, discard the premise as an explanation; the solution itself may still be useful.
+6. **Repair and retest.** Find the strongest failure of the leading idea. Change one design rule to address it, then repeat the same stress case and check for a new tradeoff. Prefer an executable test, source or independent observation over self-agreement. If the proposed repair fails, revert it or report the unresolved issue.
+7. **Choose or stop.** Apply the original decision criterion. Preserve a surprising alternative when its upside depends on an unresolved condition. If no branch beats the control, keep it. Stop after one repair by default; deepen only when another pass could change the decision.
 
 ## Make the result matter
 
