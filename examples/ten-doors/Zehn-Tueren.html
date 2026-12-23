@@ -1,0 +1,42 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Echo / What If?</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:530px;padding:24px 18px;font:16px/1.45 system-ui;color:#eef6fa;background:#091114}b,small{color:#8fedd9;letter-spacing:2px}h1{font-size:38px;margin:6px 0 16px}button,select{font:inherit;background:#18282d;color:inherit;border:1px solid #3c5355;border-radius:12px;padding:13px 10px;cursor:pointer}select{width:100%}nav{display:flex;gap:8px;margin:10px 0}button{flex:1}button:active{transform:scale(.97)}nav button{background:#9df2d8;color:#071619;font-weight:700}#scene{text-align:center;background:radial-gradient(ellipse at bottom,#20454d,#0d1a20);border-radius:16px;overflow:hidden;padding:15px 0}#room{width:90px;height:110px;margin:18px auto;border:2px solid #aafde4;border-bottom:none;box-shadow:0 0 42px #58c0ae50,inset 0 0 34px #58c0ae33;display:grid;place-items:center;font-size:41px;background:#0b141a}#tip{min-height:70px}#msg{color:#ffcb86;min-height:45px}footer{display:flex;gap:7px}small{font-size:11px}summary{cursor:pointer}details{margin-top:20px;color:#91aaa9;font-size:14px}
+</style><small>WHAT IF? / SPIELTEST 01</small><h1>Zehn Türen</h1>
+<select id="m"><option value="A">A · Echo</option><option value="B2">B · Der lernende Wächter</option><option value="C3">C · Batterie</option><option value="B">B · Erste Reparatur</option><option value="B0">B · Ohne Gedächtnis</option><option value="C">C · Drei Ladungen</option><option value="C2">C · Mehr Kapazität</option></select>
+<p id="tip"></p><div id="scene"><b id="score"></b><div id="room"></div><strong id="cue"></strong><p id="stat"></p></div><nav><button id="l"></button><button id="r"></button></nav>
+<div id="msg" aria-live="polite"></div><footer><button id="again">Neustart</button><button id="next">Neuer Weg</button></footer>
+<details><summary>Testaufbau & Steuerung</summary>Links / rechts oder die Pfeiltasten. Jede Wahl zählt als ein Zug. Fünf Türen pro Signaltyp. Beim Wechsel der Variante bleibt die Reihenfolge gleich. Die drei Batteriestufen starten mit 3/3, 3/5 und 5/5 Ladungen. Die ersten beiden sind nicht immer lösbar. Ton optional: Tippe auf die Tür. Alle Daten bleiben lokal.</details><script>
+function step(mode,bit,key,state){
+ let {battery,last}=state
+ let ok
+ if(mode==='A')ok=key===bit
+ if(mode==='B0')ok=true
+ if(mode==='B')ok=key!==last||key===bit
+ if(mode==='B2')ok=last===-1||key===(last^bit)
+ if(mode==='C'||mode==='C2'||mode==='C3'){
+ ok=key?battery>0:!bit
+ battery=key?Math.max(0,battery-1):Math.min(mode==='C'?3:5,battery+1)
+ }
+ return {battery,last:key,ok}
+}
+function start(mode){return {battery:mode==='C3'?5:3,last:-1,ok:true}}
+const decks=Array.from({length:1024},(_,i)=>i.toString(2).padStart(10,'0')).filter(s=>s.split('1').length===6)
+const $=i=>document.getElementById(i)
+let mode,deck=125,s,n,done,ac
+const tips={A:'Welcher Gang ist frei? Ein Echo bedeutet links, zwei bedeuten rechts. Tippe auf die Tür, um die Echos zu hören.',B0:'Wirf einen Stein nach links oder rechts und schlüpfe auf der anderen Seite vorbei. Der Wächter folgt jedem Stein.',B:'Der Wächter bemerkt Wiederholungen. Wenn du dieselbe Seite erneut wählst, gelingt das nur auf der angezeigten Seite.',B2:'Erster Wurf frei. Danach: Folgt er deinem Köder, bleib bei der Seite. Durchschaut er ihn, wechsle die Seite.'}
+function ping(){try{ac??=new AudioContext();ac.resume();for(let i=0;i<1+Number(decks[deck][n]);i++){let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.22;o.frequency.value=670;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.42)}}catch{}}
+function reset(){mode=$('m').value;s=start(mode);n=0;done=false;$('msg').textContent='';draw()}
+function draw(){
+ const bit=Number(decks[deck][n]),power=mode.startsWith('C'),prev=s.last<0?'frei':s.last?'rechts':'links'
+ $('score').textContent='WEG '+(deck+1)+'   /   '+n+' VON 10'
+ $('tip').textContent=tips[mode]||'Eine Falle braucht einen Schutzimpuls. Ein sicherer Schritt lädt eine Einheit nach. Du darfst auch auf sicheren Feldern einen Impuls verschwenden.'
+ $('room').textContent=done?(s.ok?'✓':'×'):mode==='A'?(bit?'••':'•'):power?(bit?'⚡':'◇'):'◉'
+ $('cue').textContent=done?(s.ok?'Entkommen!':'Erwischt!'):mode==='A'?(bit?'Zwei Echos':'Ein Echo'):mode==='B0'?'Er folgt jedem Stein.':mode==='B'?(bit?'Rechts sicher':'Links sicher'):mode==='B2'?(n?(bit?'Er durchschaut dich.':'Er folgt dem Köder.'):'Wähle die erste Seite.'):(bit?'Falle':'Sicher')
+ $('stat').textContent=power?'Ladung: '+s.battery+' / '+(mode==='C'?3:5):mode==='A'?'Tür antippen für Ton':'Letzter Wurf: '+prev
+ $('l').textContent=power?'Schritt':'Links';$('r').textContent=power?'Impuls':'Rechts'
+ $('l').disabled=$('r').disabled=done
+}
+function go(k){if(done)return;let b=+decks[deck][n];s=step(mode,b,k,s);if(s.ok)n++;done=!s.ok||n===10;draw()
+ $('msg').textContent=!s.ok?(mode.startsWith('C')?(k?'Batterie leer.':'In die Falle getreten.'):'Der Weg war versperrt.'):done?'Geschafft. Probiere einen neuen Weg.':''
+ if(mode==='A'&&!done)ping()}
+$('l').onclick=()=>go(0);$('r').onclick=()=>go(1);$('again').onclick=reset;$('m').onchange=reset;$('next').onclick=()=>{deck=(deck+1+Math.floor(Math.random()*251))%252;reset()};$('room').onclick=()=>{if(mode==='A'&&!done)ping()};document.onkeydown=e=>{if(e.target.tagName==='SELECT'||e.repeat)return;if(e.key==='ArrowLeft')go(0);if(e.key==='ArrowRight')go(1)};reset()
+</script></html>

@@ -44,3 +44,7 @@ Before simulating, ask what would change the decision. Explore distinct mechanis
 **Worked example.** Suppose a game normally reveals only what a flashlight illuminates. **Invented premise:** impacts also reveal nearby geometry, even around a corner. A player can throw a stone to scout. With unlimited throws, staying put and throwing repeatedly may dominate exploration. Remove impact vision: the same throw no longer reveals the room. One repair is to let enemies investigate audible impacts. Test it: the player might now lure every enemy away. Do not claim the problem is solved or give enemies knowledge of the thrower's position without a perceptible cue.
 
 [Behavioral evaluation prompts and scoring](EVAL.md) · No measured improvement claimed.
+
+## Play the stress test
+
+[Ten Doors](examples/ten-doors/) is a single-file browser game with seven rule variants. See why a fix for repeated moves still lets players win by alternating blindly. Includes exhaustive tests and an optional browser check.
